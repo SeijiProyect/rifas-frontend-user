@@ -1,0 +1,179 @@
+<mat-accordion *ngIf="!loading">
+    
+    <mat-expansion-panel class="resumen-container">
+        <mat-expansion-panel-header class="main-resumen">
+            <mat-panel-title>
+                <div>
+                    <strong>Recaudado:</strong> {{depositosRegistros.totalRecaudado | number : '.2-2'}} {{ globalService.getMoneda() }}
+                </div>
+                <div>
+                    <strong>Costo total:</strong> {{costoTotal}} {{ globalService.getMoneda() }}
+                </div>
+                <div *ngIf="(costoTotal - depositosRegistros.totalRecaudado) >= 0">
+                    <strong>Saldo por pagar:</strong> {{costoTotal - depositosRegistros.totalRecaudado}} {{ globalService.getMoneda() }}
+                </div>
+                <div *ngIf="(costoTotal - depositosRegistros.totalRecaudado) < 0">
+                    <strong>Dinero a favor:</strong> {{(costoTotal - depositosRegistros.totalRecaudado)*-1 | number : '.2-2'}} {{ globalService.getMoneda() }}
+                </div>
+            </mat-panel-title>
+            <mat-panel-description>
+                <!-- VER MÁS -->
+            </mat-panel-description>
+        </mat-expansion-panel-header>
+
+
+        <div class="list-container">
+            <div class="list-title">
+                Costos
+            </div>
+            <div class="list-subtitle">
+                Itinerario elegido: {{ itinerarioName }}
+            </div>
+            <div>
+                Costo del itinerario: {{itinerarioPrice}} {{ globalService.getMoneda() }}
+            </div>
+            <div *ngFor="let item of costosExtras;">
+                {{item.descripcion}}: {{item.monto}} {{ globalService.getMoneda() }}
+            </div>
+            <div>
+                <strong>Costo total: {{costoTotal}} {{ globalService.getMoneda() }}</strong>
+            </div>
+        </div>
+        <div *ngIf="depositosRegistros != undefined">
+            <div class="list-container">
+                <div>
+                    Total depositado (Tarjeta y Contado): {{depositosRegistros.totalDepositado}} {{ globalService.getMoneda() }}
+                </div>
+                <div>
+                    Total registrado hasta el momento: {{depositosRegistros.totalRegistrado}} {{ globalService.getMoneda() }}
+                </div>
+                <div>
+                    <strong>Total recaudado hasta el momento: {{depositosRegistros.totalRecaudado  | number : '.2-2'}} {{ globalService.getMoneda() }}</strong>
+                </div>
+                <div *ngIf="(costoTotal - depositosRegistros.totalRecaudado) >= 0">
+                    Saldo por pagar: {{costoTotal - depositosRegistros.totalRecaudado}} {{ globalService.getMoneda() }}
+                </div>
+                <div *ngIf="(costoTotal - depositosRegistros.totalRecaudado) < 0">
+                    Dinero a favor: {{(costoTotal - depositosRegistros.totalRecaudado)*-1  | number : '.2-2'}} {{ globalService.getMoneda() }}
+                </div>
+                <div>
+                    Total por registrar: {{depositosRegistros.totalDepositado - depositosRegistros.totalRegistrado}} {{ globalService.getMoneda() }}
+                </div>
+            </div>
+            <div class="list-container">
+                <div class="list-title">
+                    Detalle por tipo de depósito
+                </div>
+                <div class="list-subtitle">
+                    Tarjeta de crédito
+                </div>
+                <div>
+                    Total cobrado: {{depositosRegistros.totalCreditoDepositado}}
+                </div>
+                <!-- <div>
+                    Total registrado: {{depositosRegistros.totalCreditoRegistrado}}
+                </div> -->
+                <div>
+                    Total recaudado: {{depositosRegistros.totalCreditoRecaudado | number : '.2-2'}}
+                </div>
+                <!-- <div>
+                    Total sin registrar: {{depositosRegistros.totalCreditoDepositado - depositosRegistros.totalCreditoRegistrado}}
+                </div> -->
+                <div class="list-subtitle">
+                    Tarjeta de débito
+                </div>
+                <div>
+                    Total cobrado: {{depositosRegistros.totalDebitoDepositado}}
+                </div>
+                <!-- <div>
+                    Total registrado: {{depositosRegistros.totalDebitoRegistrado}}
+                </div> -->
+                <div>
+                    Total recaudado: {{depositosRegistros.totalDebitoRecaudado | number : '.2-2'}}
+                </div>
+                <!-- <div>
+                    Total sin registrar: {{depositosRegistros.totalDebitoDepositado - depositosRegistros.totalDebitoRegistrado}}
+                </div> -->
+                <div class="list-subtitle">
+                    Efectivo
+                </div>
+                <div>
+                    Total depositado: {{depositosRegistros.totalContadoDepositado}}
+                </div>
+                <div>
+                    Total registrado: {{depositosRegistros.totalContadoRegistrado}}
+                </div>
+                <div>
+                    Total recaudado: {{depositosRegistros.totalContadoRecaudado}}
+                </div>
+                <div>
+                    Total sin registrar: {{depositosRegistros.totalContadoDepositado - depositosRegistros.totalContadoRegistrado}}
+                </div>
+            </div>
+            <div class="list-container">
+                <div class="list-title">
+                    Registro en pago personal
+                </div>
+                <div class="list-subtitle">
+                    Tarjeta de crédito
+                </div>
+                <div>
+                    Registrado: {{depositosRegistros.totalPagoPersonalCredito}}
+                </div>
+                <div>
+                    Recaudado: {{depositosRegistros.totalPagoPersonalCredito}}
+                </div>
+                <div class="list-subtitle">
+                    Tarjeta de débito
+                </div>
+                <div>
+                    Registrado: {{depositosRegistros.totalPagoPersonalDebito}}
+                </div>
+                <div>
+                    Recaudado: {{depositosRegistros.totalPagoPersonalDebito}}
+                </div>
+                <div class="list-subtitle">
+                    Efectivo
+                </div>
+                <div>
+                    Registrado: {{depositosRegistros.totalPagoPersonalContado}}
+                </div>
+                <div>
+                    Recaudado: {{depositosRegistros.totalPagoPersonalContado}}
+                </div>
+            </div>
+            <div class="list-container">
+                <div class="list-title">
+                    Registro en rifas
+                </div>
+                <div class="list-subtitle">
+                    Tarjeta de crédito
+                </div>
+                <div>
+                    Registrado: {{depositosRegistros.totalRifasCreditoRegistrado}}
+                </div>
+                <div>
+                    Recaudado: {{depositosRegistros.totalRifasCreditoRecaudado | number : '.2-2'}}
+                </div>
+                <div class="list-subtitle">
+                    Tarjeta de débito
+                </div>
+                <div>
+                    Registrado: {{depositosRegistros.totalRifasDebitoRegistrado}}
+                </div>
+                <div>
+                    Recaudado: {{depositosRegistros.totalRifasDebitoRecaudado}}
+                </div>
+                <div class="list-subtitle">
+                    Efectivo
+                </div>
+                <div>
+                    Registrado: {{depositosRegistros.totalRifasContadoRegistrado}}
+                </div>
+                <div>
+                    Recaudado: {{depositosRegistros.totalRifasContadoRecaudado}}
+                </div>
+            </div>
+        </div>
+    </mat-expansion-panel>
+</mat-accordion>

@@ -1,0 +1,192 @@
+<div class="spinner">
+    <mat-spinner ng-animate="'animate'" color="accent" *ngIf="loading"></mat-spinner>
+</div>
+<div class="general-container fixed-btn-container">
+    <div *ngIf="!loading">
+        <div id="main-text">
+            <!-- <p *ngIf="currentScreen == 1">
+                HOLA,<br>{{pasajeroName.toLocaleUpperCase()}} {{pasajeroLastName.toLocaleUpperCase()}}.
+            </p> -->
+            <p *ngIf="currentScreen == 1">
+                SELECCIONÁ LAS RIFAS A PAGAR
+            </p>
+            <p *ngIf="currentScreen == 2">
+                ENVIAR LINK<br>DE PAGO
+            </p>
+            <p *ngIf="currentScreen == 3">
+                EL LINK DE PAGO FUE ENVIADO AL COMPRADOR A SU MAIL
+            </p>
+        </div>
+        <!-- <div id="sub-title" *ngIf="currentScreen == 1">
+            <strong>Seleccioná las rifas a pagar:</strong>
+        </div> -->
+        <div id="rifas-box" *ngIf="currentScreen == 1">
+            <mat-accordion>
+                <mat-expansion-panel *ngFor="let talones of rifas" class="rifa-container" [disabled]="globalService.single" (click)="selectTalonSingle( talones[0] )" [class.rifa-container-single]="globalService.single" [class.rifa-selected]="globalService.single && talones[0].selected">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            <div class="rifa-number">
+                                {{ talones[0].Numero }}
+                            </div>
+                        </mat-panel-title>
+                        <mat-panel-description *ngIf="globalService.multi">
+                            <div class="rifa-sorteos">
+                                <div class="rifa-sorteos-small-text">Sorteos</div>
+                                <div class="sorteo-item" *ngFor="let tal of talones; let i = index;" [class.pagada]="tal.Estado == 'Pago'" [class.pago-premio]="tal.Estado == 'Pago premio'" [class.pendiente]="tal.Estado == 'Pendiente de Pago'" [class.solicitada]="tal.Estado == 'Solicitada'"
+                                    [class.paratransferir]="tal.Estado == 'Para transferir'" [class.selected]="tal.selected">
+                                    {{ tal.SorteoNumero }}
+                                </div>
+                            </div>
+                        </mat-panel-description>
+                        <mat-panel-description *ngIf="globalService.single">
+                            <div class="rifa-sorteos single-sorteo">
+                                <div class="sorteo-item" *ngFor="let tal of talones; let i = index;" [class.pagada]="tal.Estado == 'Pago'" [class.pago-premio]="tal.Estado == 'Pago premio'" [class.pendiente]="tal.Estado == 'Pendiente de Pago'" [class.solicitada]="tal.Estado == 'Solicitada'"
+                                    [class.paratransferir]="tal.Estado == 'Para transferir'" [class.selected]="tal.selected">
+                                    <div *ngIf="tal.Estado == 'Pendiente de Pago'" class="talon-status">SIN PAGAR</div>
+                                    <div *ngIf="tal.Estado == 'Para transferir'" class="talon-status">PARA TRANSFERIR</div>
+                                    <div *ngIf="tal.Estado == 'Solicitada'" class="talon-status">
+                                        <ng-container *ngIf="globalService.isDtyt">
+                                            SOLICITADA
+                                        </ng-container>
+                                        <ng-container *ngIf="globalService.isCcee">
+                                            PARA ENTREGAR
+                                        </ng-container>
+                                    </div>
+                                    <div *ngIf="tal.Estado == 'Pago'" class="talon-status">PAGADA</div>
+                                    <div *ngIf="tal.Estado == 'Pago premio'" class="talon-status">PAGO DE PREMIO</div>
+                                </div>
+                            </div>
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+
+                    <div class="talon-item" [class.pagada]="tal.Estado != 'Pendiente de Pago'" [class.pendiente]="tal.Estado == 'Pendiente de Pago'" [class.selected]="tal.selected" [class.solicitada]="tal.Estado == 'Solicitada'" [class.paratransferir]="tal.Estado == 'Para transferir'"
+                        *ngFor="let tal of talones; let i = index;" (click)="selectTalon( tal )">
+                        <div class="talon-text">Sorteo {{ tal.SorteoNumero }}</div>
+
+                        <div *ngIf="tal.Estado == 'Pendiente de Pago'" class="talon-status">SIN PAGAR</div>
+                        <div *ngIf="tal.Estado == 'Para transferir'" class="talon-status">PARA TRANSFERIR</div>
+                        <div *ngIf="tal.Estado == 'Solicitada'" class="talon-status">SOLICITADA</div>
+                        <div *ngIf="tal.Estado == 'Pago'" class="talon-status">PAGADA</div>
+                        <div *ngIf="tal.Estado == 'Pago premio'" class="talon-status">PAGO DE PREMIO</div>
+
+                    </div>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+        <div class="sub-title" *ngIf="currentScreen == 2">
+            Resumen de las rifas a enviar al comprador para que realice el pago:
+        </div>
+        <div class="sub-title sub-title-bold" *ngIf="currentScreen == 3">
+            Te enviaremos un mail cuando el comprador realice el pago.
+        </div>
+        <div id="form-box" *ngIf="currentScreen == 2">
+            <div *ngFor="let rif of selectedRifas.rifas" class="rifa-container selected-rifas-container">
+                <div class="selected-numero-rifa rifa-number">{{rif.numeroRifa}}</div>
+                <div class="sorteos-selected" *ngIf="globalService.isDtyt">
+                    <div *ngFor="let talon of rif.item.talones" class="selected-sorteo rifa-sorteos-small-text">
+                        <span *ngIf="globalService.multi">Sorteo {{talon.SorteoNumero}}: </span> {{ globalService.getMoneda() }} {{talon.Precio}}
+                    </div>
+                </div>
+            </div>
+            <div class="total-pagar" *ngIf="globalService.isDtyt">TOTAL: {{ globalService.getMoneda() }} {{ selectedRifas.totalPagar }}</div>
+            <div id="sub-title" *ngIf="currentScreen == 2">
+                Ingresá los datos del comprador:
+            </div>
+            <div id="comprador-form" class="general-class-form">
+                <input *ngIf="globalService.askCompradorNombre" placeholder="Nombre" name="comprador-name" [(ngModel)]="comprador.Nombre">
+                <input *ngIf="globalService.askCompradorNombre" placeholder="Apellido" name="comprador-lastname" [(ngModel)]="comprador.Apellido">
+                <input placeholder="Mail" name="comprador-mail" [(ngModel)]="comprador.Email">
+                <input *ngIf="globalService.askCompradorCelular" placeholder="Teléfono" name="comprador-phone" [(ngModel)]="comprador.Celular">
+                <select *ngIf="globalService.askCompradorDepartamento" [(ngModel)]="comprador.Departamento" placeholder="Departamento" name="comprador-department" [class.dep-selected]="comprador.Departamento == null || comprador.Departamento == ''">
+					<option selected disabled hidden style='display: none' value=''>Departamento</option>
+					<option value="">No lo sé</option>
+					<option value="Artigas">Artigas</option>
+					<option value="Canelones">Canelones</option>
+					<option value="Cerro Largo">Cerro Largo</option>
+					<option value="Colonia">Colonia</option>
+					<option value="Durazno">Durazno</option>
+					<option value="Flores">Flores</option>
+					<option value="Florida">Florida</option>
+					<option value="Lavalleja">Lavalleja</option>
+					<option value="Maldonado">Maldonado</option>
+					<option value="Montevideo">Montevideo</option>
+					<option value="Paysandú">Paysandú</option>
+					<option value="Río Negro">Río Negro</option>
+					<option value="Rivera">Rivera</option>
+					<option value="Rocha">Rocha</option>
+					<option value="Salto">Salto</option>
+					<option value="San José">San José</option>
+					<option value="Soriano">Soriano</option>
+					<option value="Tacuarembó">Tacuarembó</option>
+					<option value="Treinta y Tres">Treinta y Tres</option>
+                </select>
+                <!-- <div class="cuotas-text" *ngIf="globalService.isDtyt">
+                    <div class="cuotas-title">
+                        Cuotas
+                    </div>
+                    <br> Ten en cuenta que el comprador es quien elige las cuotas y la tarjeta a utilizar para realizar la compra.
+                    <br><br> En caso que el comprador elija realizar la compra en más de 6 cuotas (de 7 a 12) y la tarjeta no tenga una promoción para que no haya recargo para ese número de cuotas, habrá un recargo de 5% para el comprador. Si se da este
+                    caso, ¿quieres hacerte cargo tú del recargo (recaudarás un 5% menos)? Si elijes que el comprador se haga cargo, se le trasladará ese 5% extra al comprador.<br><br>
+
+                    <mat-radio-group class="cuotas-radio-btn" [(ngModel)]="asumirRecargo" *ngIf="globalService.showAsumirRecargo">
+                        <mat-radio-button value="true">
+                            Asumir el recargo
+                        </mat-radio-button>
+                        <mat-radio-button value="false">
+                            Que el comprador asuma el recargo
+                        </mat-radio-button>
+                    </mat-radio-group>
+                    <br><br> Es importante que le traslades al comprador cuáles son las opciones que no tienen recargo hoy día:<br>- Oca hasta en 6 cuotas.<br>- Visa débito<br>- Visa crédito hasta en 10 cuotas<br>- MasterCard hasta en 12 cuotas
+                </div> -->
+            </div>
+        </div>
+        <div id="success-box" *ngIf="currentScreen == 3">
+            <div *ngFor="let rif of selectedRifas.rifas" class="rifa-container selected-rifas-container">
+                <div class="selected-numero-rifa rifa-number">{{rif.numeroRifa}}</div>
+                <div class="sorteos-selected" *ngIf="globalService.multi">
+                    <div *ngFor="let talon of rif.item.talones" class="selected-sorteo rifa-sorteos-small-text">Sorteo {{talon.SorteoNumero}}: {{ globalService.getMoneda() }} {{talon.Precio}}</div>
+                </div>
+            </div>
+            <div class="total-pagar" *ngIf="globalService.isDtyt">TOTAL: {{ globalService.getMoneda() }} {{ selectedRifas.totalPagar }}</div>
+            <div class="total-pagar" *ngIf="globalService.isCcee">&nbsp;</div>
+        </div>
+        <div [class.fixed-buttons]="currentScreen == 1">
+            <ng-container *ngIf="invalidRifas">
+                <div class="invalid-form" *ngIf="globalService.isDtyt"> Debes seleccionar al menos un talón*</div>
+                <div class="invalid-form" *ngIf="globalService.isCcee"> Debes seleccionar al menos una rifa*</div>
+            </ng-container>
+            <div class="invalid-form" *ngIf="invalidForm">{{errorTxt}}</div>
+            <div *ngIf="currentScreen == 1" class="next-screen general-btn blue-btn left-btn" (click)="nextScreen()">
+                <div class="next-screen-text btn-text">ENVIAR LINK DE PAGO<br>AL COMPRADOR</div>
+                <div class="selected-counter">
+                    <span *ngIf="globalService.multi">
+                        Total de talones
+                    </span>
+                    <span *ngIf="globalService.single">
+                        Total de rifas
+                    </span>
+                    <div>{{ selectedCount }}</div>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="currentScreen == 2" class="next-screen general-btn blue-btn" (click)="generateLink()">
+            <div class="next-screen-text btn-text">ENVIAR<br>LINK DE PAGO</div>
+        </div>
+        <div *ngIf="currentScreen == 2" class="previous-screen general-btn" (click)="previousScreen()">
+            <div class="btn-text">VOLVER</div>
+        </div>
+        <div *ngIf="currentScreen == 3" class="general-btn" [cdkCopyToClipboard]="pagoLink" (click)="globalService.openSnackBar('Link de pago copiado al portapapeles!')">
+            <div class="next-screen-text btn-text">COPIAR LINK
+                <mat-icon>content_copy</mat-icon>
+            </div>
+        </div>
+        <div *ngIf="currentScreen == 3" class="next-screen general-btn blue-btn" (click)="volverAEnviar()">
+            <div class="next-screen-text btn-text">GENERAR OTRO<br>LINK DE PAGO</div>
+        </div>
+
+
+        <!-- <a mat-icon-button color="warn" (click)="generateLink()">
+				<mat-icon>delete</mat-icon>
+		</a> -->
+    </div>
+</div>

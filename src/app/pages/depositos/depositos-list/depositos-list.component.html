@@ -1,0 +1,168 @@
+<div class="spinner">
+    <mat-spinner ng-animate="'animate'" color="accent" *ngIf="loading"></mat-spinner>
+</div>
+<div class="general-container tarjetas-list">
+    <div *ngIf='!loading'>
+        <div id="main-text">
+            <p>
+                ESTOS SON TUS DEPÓSITOS
+            </p>
+        </div>
+        <mat-tab-group mat-align-tabs="center">
+            <mat-tab label="DEPÓSITOS BANCARIOS" *ngIf="globalService.showDepositosBancariosTab">
+                <div id="rifas-box">
+                    <mat-accordion>
+                        <mat-expansion-panel *ngFor="let item of depositosBanco" class="standard-accordion-container" hideToggle="true">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>
+                                    <div class="dep-date">
+                                        {{ item.dep.depositoFecha.date | date:'dd/MM/y'}}
+                                    </div>
+                                    <div class="dep-montos">
+                                        <div>Monto: {{ globalService.getMoneda() }}{{ item.dep.depositoMonto }}</div>
+                                        <div>Saldo: {{ globalService.getMoneda() }}{{ item.dep.depositoMonto - item.usadoTotal }}</div>
+                                    </div>
+                                </mat-panel-title>
+                                <mat-panel-description>
+                                    <div class="btn-usar btn-white btn-wide">
+                                        DETALLE
+                                    </div>
+                                </mat-panel-description>
+                            </mat-expansion-panel-header>
+
+                            <div class="usado-container" *ngIf="item.registros[0].length > 0">
+                                <div class="usado-title" *ngIf="globalService.multi">Talones asignados a este depósito:</div>
+                                <div class="usado-title" *ngIf="globalService.single">Rifas asignadas a este depósito:</div>
+                                <div class="usado-item" *ngFor="let reg of item.registros[0]">
+                                    <div class="usado-item-txt" *ngIf="globalService.multi">
+                                        Rifa nro: {{ reg.Numero }} - Sorteo: {{ reg.FechaSorteo.date | date:'dd/MM/y'}} - Usado: {{ globalService.getMoneda() }}{{ reg.Precio }} - Comprador: {{ reg.Nombre }}
+                                    </div>
+                                    <div class="usado-item-txt" *ngIf="globalService.single">
+                                        Rifa nro: {{ reg.Numero }} - Comprador: {{ reg.Nombre }}
+                                    </div>
+                                    <div *ngIf="compareDate( reg.FechaSorteo )" class="usado-borrar" (click)="getModal( reg, 'talon' )">
+                                        <img src="/assets/imgs/delete.svg" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="usado-container" *ngIf="item.registros[1].length > 0">
+                                <div class="usado-title">Usado como pago personal:</div>
+                                <div class="usado-item" *ngFor="let reg of item.registros[1]">
+                                    <div class="usado-item-txt">
+                                        Fecha de registro: {{ reg.Fecha.date | date:'dd/MM/y' }} - Usado: {{ globalService.getMoneda() }}{{ reg.Monto }}
+                                    </div>
+                                    <div class="usado-borrar" (click)="getModal( reg, 'pagoPersonal' )">
+                                        <img src="/assets/imgs/delete.svg" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </mat-tab>
+            <mat-tab label="PAGOS CON TARJETA">
+                <div id="rifas-box">
+                    <mat-accordion>
+                        <mat-expansion-panel *ngFor="let item of depositosTarjeta" class="standard-accordion-container" hideToggle="true">
+                            <mat-expansion-panel-header>
+                                <mat-panel-title>
+                                    <div class="dep-date">
+                                        {{ item.dep.depositoFechaAux | date:'dd/MM/y'}}
+                                    </div>
+                                    <div class="dep-montos">
+                                        <!-- <div>Tipo: {{ item.tarjeta.Issuer }}</div>
+                                        <div>Monto: {{ item.dep.depositoMonto }} {{ globalService.getMoneda() }}</div>
+                                        <div>Emisor: {{ item.tarjeta.Acquirer }}</div>
+                                        <div>Código de Autorización: {{ item.tarjeta.CodigoAutorizacion }}</div>
+                                        <div>Fecha de transacción: {{ item.tarjeta.FechaTransaccion.date | date:'HH:mm:ss dd/MM/y'}}</div>
+                                        <div>Número en tarjeta: {{ item.tarjeta.NumeroTarjeta }}</div>
+                                        <div *ngIf="item.tarjeta.Tipo == 'Credito'">Tipo de pago: Crédito</div>
+                                        <div *ngIf="item.tarjeta.Tipo == 'Debito'">Tipo de pago: Débito</div>
+                                        <div>Cuotas: {{ item.tarjeta.Cuotas }}</div> -->
+
+
+                                        <ng-container *ngIf="globalService.single">
+                                            <div *ngFor="let reg of item.registros[0]">
+                                                Rifa nro: {{ reg.Numero }} - Comprador: {{ reg.Nombre }}
+                                            </div>
+                                        </ng-container>
+                                        <ng-container *ngIf="globalService.multi">
+                                            <div>Tipo: {{ item.tarjeta.Issuer }}</div>
+                                            <div>Monto: {{ item.dep.depositoMonto }} {{ globalService.getMoneda() }}</div>
+                                            <div>Emisor: {{ item.tarjeta.Acquirer }}</div>
+                                            <div>Código de Autorización: {{ item.tarjeta.CodigoAutorizacion }}</div>
+                                            <div>Fecha de transacción: {{ item.tarjeta.FechaTransaccionAux | date:'HH:mm:ss dd/MM/y'}}</div>
+                                            <div>Número en tarjeta: {{ item.tarjeta.NumeroTarjeta }}</div>
+                                            <div *ngIf="item.tarjeta.Tipo == 'Credito'">Tipo de pago: Crédito</div>
+                                            <div *ngIf="item.tarjeta.Tipo == 'Debito'">Tipo de pago: Débito</div>
+                                            <div>Cuotas: {{ item.tarjeta.Cuotas }}</div>
+                                        </ng-container>
+                                    </div>
+
+
+
+                                </mat-panel-title>
+                                <mat-panel-description>
+                                    <div class="btn-usar btn-white btn-wide">
+                                        DETALLE
+                                    </div>
+                                </mat-panel-description>
+                            </mat-expansion-panel-header>
+
+                            <div class="usado-container" *ngIf="item.registros[0].length > 0">
+                                <div class="usado-title" *ngIf="globalService.multi">Talones asignados a este depósito:</div>
+                                <!-- <div class="usado-title" *ngIf="globalService.single">Rifas asignadas a este depósito:</div> -->
+                                <div class="usado-item" *ngFor="let reg of item.registros[0]">
+                                    <div *ngIf="globalService.multi">
+                                        Rifa nro: {{ reg.Numero }} - Sorteo: {{ reg.FechaSorteoAux | date:'dd/MM/y'}} - Usado: {{ globalService.getMoneda() }}{{ reg.Precio }} - Comprador: {{ reg.Nombre }}
+                                    </div>
+                                    <div *ngIf="globalService.single">
+                                        <div><strong>Tipo:</strong> {{ item.tarjeta.Issuer }}</div>
+                                        <div><strong>Monto:</strong> {{ item.dep.depositoMonto }} {{ globalService.getMoneda() }}</div>
+                                        <div><strong>Emisor:</strong> {{ item.tarjeta.Acquirer }}</div>
+                                        <div><strong>Código de Autorización:</strong> {{ item.tarjeta.CodigoAutorizacion }}</div>
+                                        <div><strong>Fecha de transacción:</strong> {{ item.tarjeta.FechaTransaccionAux | date:'HH:mm:ss dd/MM/y'}}</div>
+                                        <div><strong>Número en tarjeta:</strong> {{ item.tarjeta.NumeroTarjeta }}</div>
+                                        <div *ngIf="item.tarjeta.Tipo == 'Credito'"><strong>Tipo de pago:</strong> Crédito</div>
+                                        <div *ngIf="item.tarjeta.Tipo == 'Debito'"><strong>Tipo de pago:</strong> Débito</div>
+                                        <div><strong>Cuotas:</strong> {{ item.tarjeta.Cuotas }}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="usado-container" *ngIf="item.registros[1].length > 0">
+                                <div class="usado-title">Usado como pago personal:</div>
+                                <div class="usado-item" *ngFor="let reg of item.registros[1]">
+                                    Fecha de registro: {{ reg.Fecha.date | date:'dd/MM/y' }} - Usado: {{ globalService.getMoneda() }}{{ reg.Monto }}
+                                </div>
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+        <div class="general-btn blue-btn" routerLink="/dashboard">
+            <div class="next-screen-text btn-text">VOLVER</div>
+        </div>
+    </div>
+
+</div>
+<div class="confirm-modal-container" *ngIf="showModal">
+    <div class="confirm-modal">
+        <div class="spinner">
+            <mat-spinner ng-animate="'animate'" color="accent" *ngIf="modalLoader"></mat-spinner>
+        </div>
+        <div *ngIf="!modalLoader">
+            <div class="modal-text">
+                {{ modalText }}
+            </div>
+            <div class="modal-actions">
+                <div class="modal-yes" (click)="modalAction()" *ngIf="!modalFinish">
+                    SI
+                </div>
+                <div class="modal-cancel" (click)="closeModal()">
+                    CERRAR
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

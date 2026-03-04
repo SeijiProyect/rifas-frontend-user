@@ -1,0 +1,112 @@
+<app-header-public></app-header-public>
+<div class="general-container buyer-container">
+    <div class="spinner">
+        <mat-spinner ng-animate="'animate'" color="accent" *ngIf="loading && !loadingGeopay"></mat-spinner>
+    </div>
+    <div class="spinner spinner-geopay">
+        <mat-spinner ng-animate="'animate'" color="accent" *ngIf="loading && loadingGeopay"></mat-spinner>
+    </div>
+    <div class="loading-text spinner" *ngIf="loading && loadingGeopay">
+        Te estamos redirigiendo al método de pago Geocom...
+    </div>
+    <div class="sub-container" *ngIf="errorPage">
+        <div class="error-page-message">
+            <img src="/assets/imgs/error.svg" alt=""> {{ errorPageMessage }}
+        </div>
+    </div>
+    <div class="sub-container" *ngIf="!loading && !errorPage">
+        <div id="main-text">
+            <p *ngIf="currentScreen == 1">
+                PAGAR RIFA DE<br>{{personaName}} {{personaLastname}}.
+            </p>
+            <p *ngIf="currentScreen == 2">
+                GRACIAS POR AYUDAR<br>EN ESTE VIAJE
+            </p>
+        </div>
+        <div class="sub-title" *ngIf="currentScreen == 1">
+            <strong style="color: black;">Rifas a pagar:</strong>
+        </div>
+        <div id="form-box" *ngIf="currentScreen == 1">
+            <div *ngFor="let rif of rifas" class="rifa-container selected-rifas-container">
+                <div class="selected-numero-rifa rifa-number">{{rif[0].Numero}}</div>
+                <div class="sorteos-selected" *ngIf="globalService.isDtyt">
+                    <div *ngFor="let talon of rif" class="selected-sorteo rifa-sorteos-small-text">
+                        <span *ngIf="globalService.multi">Sorteo del {{talon.auxDate | date:'dd/MM/y'}}:</span> {{ globalService.getMoneda() }}
+                        <!-- <span *ngIf="globalService.multi">{{talon.auxDate}}:</span> {{ globalService.getMoneda() }} -->
+                        <ng-container *ngIf="comprador.cardType == 'Credito' && globalService.isCcee">
+                            5290
+                        </ng-container>
+                        <ng-container *ngIf="comprador.cardType == 'Debito' || globalService.isDtyt">
+                            {{ talon.Precio }}
+                        </ng-container>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="!globalService.isCcee" class="total-pagar">TOTAL A PAGAR: {{ globalService.getMoneda() }} {{ totalPagar }}</div>
+            <div class="sub-title sub-title-form" *ngIf="currentScreen == 1">
+                <!-- Confirma si tus datos son correctos: -->
+                INGRESA TUS DATOS PERSONALES:
+            </div>
+            <div id="comprador-form" class="general-class-form">
+                <input placeholder="Nombre" name="comprador-name" [(ngModel)]="comprador.name">
+                <input placeholder="Apellido" name="comprador-lastname" [(ngModel)]="comprador.lastName">
+                <input placeholder="Mail" name="comprador-mail" [(ngModel)]="comprador.email">
+                <input placeholder="Teléfono" name="comprador-phone" [(ngModel)]="comprador.phone" *ngIf="globalService.askCompradorCelular">
+                <select [(ngModel)]="comprador.department" placeholder="Departamento" name="comprador-department" [class.dep-selected]="comprador.department == null || comprador.department == ''" *ngIf="globalService.askCompradorDepartamento">
+					<option disabled hidden style='display: none' value="null">Departamento</option>
+					<option disabled hidden style='display: none' value="">Departamento</option>
+					<option value="Artigas">Artigas</option>
+					<option value="Canelones">Canelones</option>
+					<option value="Cerro Largo">Cerro Largo</option>
+					<option value="Colonia">Colonia</option>
+					<option value="Durazno">Durazno</option>
+					<option value="Flores">Flores</option>
+					<option value="Florida">Florida</option>
+					<option value="Lavalleja">Lavalleja</option>
+					<option value="Maldonado">Maldonado</option>
+					<option value="Montevideo">Montevideo</option>
+					<option value="Paysandú">Paysandú</option>
+					<option value="Río Negro">Río Negro</option>
+					<option value="Rivera">Rivera</option>
+					<option value="Rocha">Rocha</option>
+					<option value="Salto">Salto</option>
+					<option value="San José">San José</option>
+					<option value="Soriano">Soriano</option>
+					<option value="Tacuarembó">Tacuarembó</option>
+					<option value="Treinta y Tres">Treinta y Tres</option>
+                </select>
+                <div class="form-label">Tarjeta con la que realizarás la compra:</div>
+                <select [(ngModel)]="selloSelected" placeholder="Tarjeta con la que realizarás la compra:" name="comprador-card" (change)="selloChange()">
+                    <option value="">Seleccionar</option>
+                    <option *ngFor="let sello of globalService.getSellos()" [ngValue]="sello">{{sello.name}}</option>
+                </select>
+                <select *ngIf="globalService.getAskDebitoCredito()" [(ngModel)]="comprador.cardType" placeholder="Débito o crédito:" name="comprador-cardtype" (change)="updateCuotasText(); cardTypeChange()">
+                    <option value="Credito">Crédito | $5290</option>
+                    <option value="Debito">Débito | $4990</option>
+                </select>
+                <div class="form-label">Cuotas:</div>
+                <select [(ngModel)]="cuotas" placeholder="Cantidad de cuotas:" name="cuotas" (change)="updateCuotasText()">
+                    <option value="">Seleccionar</option>
+                    <option *ngFor="let cuota of cuotasOptions" [value]="cuota.value">{{cuota.name}}</option>
+                </select>
+                <div class="selected-cuotas-text" *ngIf="showRecargo">
+                    La opción seleccionada tiene recargo.<br> Se te cobrará un 5% de recargo sobre el monto total.<br><br> Opciones sin recargo:<br> - Oca hasta 12 cuotas<br> - Visa crédito hasta en 10<br> - Visa débito
+                    <br> - MasterCard hasta en 12 cuotas
+                </div>
+                <div *ngIf="globalService.isCcee" class="total-pagar">TOTAL A PAGAR: {{ globalService.getMoneda() }} {{ totalPagar }}</div>
+                <!-- <div class="talon-price-text" *ngIf="globalService.isCcee">
+                    El precio de cada rifa pagando con crédito es de $5290 y con débito de $4990.
+                </div> -->
+                <div class="clearfix"> </div>
+                <div class="recaptcha-container">
+                    <recaptcha [(ngModel)]="myRecaptcha" (scriptLoad)="onScriptLoad()" (scriptError)="onScriptError()"></recaptcha>
+                </div>
+            </div>
+            <div class="invalid-form" *ngIf="invalidForm">{{errorTxt}}</div>
+            <div *ngIf="currentScreen == 1" class="next-screen general-btn blue-btn" (click)="loading = true; loadingGeopay = true; initPayment();">
+                <div class="next-screen-text btn-text">PAGAR</div>
+            </div>
+        </div>
+    </div>
+</div>
+<app-footer *ngIf="!loading && !loadingGeopay"></app-footer>

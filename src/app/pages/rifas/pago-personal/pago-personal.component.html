@@ -1,0 +1,128 @@
+<div class="spinner">
+    <mat-spinner ng-animate="'animate'" color="accent" *ngIf="loading"></mat-spinner>
+</div>
+<div class="general-container">
+    <div *ngIf="currentScreen < 4">
+        <div class="block border">
+            <div class="wrapper-progressBar">
+                <ul class="progressBar progressBar-3">
+                    <li class="active" [class.done]="currentScreen > 1">
+                        <mat-icon *ngIf="currentScreen > 1">done</mat-icon>Seleccioná el depósito
+                    </li>
+                    <li [class.active]="currentScreen >= 2" [class.done]="currentScreen > 2">
+                        <mat-icon *ngIf="currentScreen > 2">done</mat-icon>Ingresá el monto
+                    </li>
+                    <li [class.active]="currentScreen >= 3" [class.done]="currentScreen > 3">
+                        <mat-icon *ngIf="currentScreen > 3">done</mat-icon>Confirmá el registro
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div *ngIf='!loading && currentScreen == 1'>
+        <div id="main-text">
+            <p>
+                SELECCIONÁ EL DEPÓSITO
+            </p>
+        </div>
+        <!-- <div id="sub-title" *ngIf="currentScreen == 1">
+            <strong>Seleccioná las rifas a pagar:</strong>
+        </div> -->
+        <div id="rifas-box">
+            <mat-accordion>
+                <mat-expansion-panel *ngFor="let item of depositos" class="standard-accordion-container" hideToggle="true">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            <div class="dep-date">
+                                {{ item.dep.Fecha.date | date:'dd/MM/y'}}
+                            </div>
+                            <div class="dep-montos">
+                                <div>Monto: {{ globalService.getMoneda() }} {{ item.dep.Monto }}</div>
+                                <div>Saldo: {{ globalService.getMoneda() }} {{ item.dep.Monto - item.usadoTotal }}</div>
+                            </div>
+                        </mat-panel-title>
+                        <mat-panel-description>
+                            <div class="btn-usar btn-white" *ngIf="item.registros[0].length > 0 || item.registros[1].length > 0">
+                                DETALLE
+                            </div>
+                            <div class="btn-usar" (click)="selectDeposito( item )">
+                                USAR
+                            </div>
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+
+                    <div class="usado-container" *ngIf="item.registros[0].length > 0">
+                        <div class="usado-title">Usado en rifas:</div>
+                        <div class="usado-item" *ngFor="let reg of item.registros[0]">
+                            <div *ngIf="globalService.multi">
+                                Rifa nro: {{ reg.Numero }} - Sorteo: {{ reg.FechaSorteo.date | date:'dd/MM/y'}} - Usado: {{ globalService.getMoneda() }} {{ reg.Precio }} - Comprador: {{ reg.Nombre }}
+                            </div>
+                            <div *ngIf="globalService.single">
+                                Rifa nro: {{ reg.Numero }} - Usado: {{ globalService.getMoneda() }} {{ reg.Precio }} - Comprador: {{ reg.Nombre }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="usado-container" *ngIf="item.registros[1].length > 0">
+                        <div class="usado-title">Usado como pago personal:</div>
+                        <div class="usado-item" *ngFor="let reg of item.registros[1]">
+                            Fecha de registro: {{ reg.Fecha.date | date:'dd/MM/y' }} - Usado: {{ globalService.getMoneda() }} {{ reg.Monto }}
+                        </div>
+                    </div>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+    </div>
+
+    <div id="form-box" class="no-border" *ngIf="currentScreen == 2">
+        <div id="main-text">
+            <p>
+                INGRESÁ EL MONTO
+            </p>
+        </div>
+        <div class="sub-title sub-title-bold">
+            <span>Disponible del despósito seleccionado:</span> {{ globalService.getMoneda() }} {{ selectedAmount }}
+        </div>
+        <div id="comprador-form" class="general-class-form">
+            <input placeholder="Monto" name="monto" [(ngModel)]="monto">
+        </div>
+        <div class="invalid-form" *ngIf="invalidForm">{{errorTxt}}</div>
+        <div class="general-btn blue-btn" (click)="nextScreen()">
+            <div class="next-screen-text btn-text">CONTINUAR</div>
+        </div>
+    </div>
+    <div id="success-box" class="no-border" *ngIf="currentScreen == 3">
+        <div id="main-text">
+            <p>
+                CONFIRMÁ QUE LOS DATOS SEAN CORRECTOS
+            </p>
+        </div>
+        <div class="sub-title sub-title-bold">
+            <span>Se van a descontar</span> {{ globalService.getMoneda() }} {{ monto }} <span>del depósito realizado el</span> {{selectedDeposito.dep.Fecha.date | date:'dd/MM/y'}}.
+        </div>
+        <!-- {{selectedDeposito.dep.depos | json}} -->
+        <div class="general-btn blue-btn" (click)="nextScreen()" *ngIf="showConfirmar">
+            <div class="next-screen-text btn-text">CONFIRMAR</div>
+        </div>
+    </div>
+    <div id="success-box" class="no-border" *ngIf="currentScreen == 4 && finalResult">
+        <div class="sub-container">
+            <div class="success-page-message">
+                <img src="/assets/imgs/success.svg" alt=""> EL PAGO PERSONAL FUE REALIZADO CON ÉXITO!
+                <div class="general-btn blue-btn small-btn" routerLink="/dashboard">
+                    <div class="next-screen-text btn-text">VOLVER AL INICIO</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="success-box" class="no-border" *ngIf="currentScreen == 4 && !finalResult">
+        <div class="error-page-message">
+            <img src="/assets/imgs/error.svg" alt=""> HA OCURRIDO UN ERROR, PONTE EN CONTACTO CON <a href="mailto:{{ globalService.getMailAddress() }}">{{ globalService.getMailAddress() }}</a>
+            <div class="general-btn blue-btn small-btn" routerLink="/dashboard">
+                <div class="next-screen-text btn-text">VOLVER AL INICIO</div>
+            </div>
+        </div>
+    </div>
+    <div class="general-btn white-btn" *ngIf="currentScreen > 1 && currentScreen < 4" (click)="volver()">
+        <div class="next-screen-text btn-text">VOLVER</div>
+    </div>
+</div>

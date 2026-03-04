@@ -1,0 +1,104 @@
+<div class="spinner">
+    <mat-spinner ng-animate="'animate'" color="accent" *ngIf="loading"></mat-spinner>
+</div>
+<div class="general-container fixed-btn-container rifas-list-page">
+    <div *ngIf="!loading">
+        <div id="main-text">
+            <p>
+                ESTAS SON TUS RIFAS
+            </p>
+        </div>
+        <div id="rifas-box">
+            <mat-accordion #accordion="matAccordion">
+                <mat-expansion-panel *ngFor="let talones of rifas" class="rifa-container">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            <div class="rifa-number">
+                                {{ talones[0].Numero }}
+                            </div>
+                            <div class="comprador-full" *ngIf="talones.compradorFull != ''">Comprador: {{ talones.compradorFull }}</div>
+                        </mat-panel-title>
+                        <mat-panel-description *ngIf="globalService.multi">
+                            <div class="rifa-sorteos">
+                                <div class="rifa-sorteos-small-text">Sorteos</div>
+                                <div class="sorteo-item" *ngFor="let tal of talones; let i = index;" [class.pagada]="tal.Estado == 'Pago'" [class.pago-premio]="tal.Estado == 'Pago premio'" [class.pendiente]="tal.Estado == 'Pendiente de Pago'" [class.solicitada]="tal.Estado == 'Solicitada'"
+                                    [class.paratransferir]="tal.Estado == 'Para transferir'" [class.selected]="tal.selected">
+                                    {{ tal.SorteoNumero }}
+                                </div>
+                            </div>
+                        </mat-panel-description>
+                        <mat-panel-description *ngIf="globalService.single">
+                            <div class="rifa-sorteos single-sorteo">
+                                <div class="comment-btn">
+                                    <mat-icon *ngIf="talones[0].Comentario == null">chat_bubble_outline</mat-icon>
+                                    <mat-icon *ngIf="talones[0].Comentario != null">chat_bubble</mat-icon>
+                                </div>
+                                <div class="warning-icon" *ngIf="(talones[0].Precio % 5290 == 0 && talones[0].Tipo == 'Debito')">
+                                    <mat-icon color="primary" matTooltip="">warning</mat-icon>
+                                </div>
+                                <div class="warning-icon" *ngIf="(talones[0].Precio % 4990 == 0 && talones[0].Tipo == 'Credito')">
+                                    <mat-icon color="primary" matTooltip="">warning</mat-icon>
+                                </div>
+                                <div class="sorteo-item" *ngFor="let tal of talones; let i = index;" [class.pagada]="tal.Estado == 'Pago'" [class.pago-premio]="tal.Estado == 'Pago premio'" [class.pendiente]="tal.Estado == 'Pendiente de Pago'" [class.solicitada]="tal.Estado == 'Solicitada'"
+                                    [class.paratransferir]="tal.Estado == 'Para transferir'" [class.selected]="tal.selected">
+                                    <!-- {{ tal.SorteoNumero }} -->
+                                    <div *ngIf="tal.Estado == 'Pendiente de Pago'" class="talon-status">SIN PAGAR</div>
+                                    <div *ngIf="tal.Estado == 'Para transferir'" class="talon-status">PARA TRANSFERIR</div>
+                                    <div *ngIf="tal.Estado == 'Solicitada'" class="talon-status">
+                                        <ng-container *ngIf="globalService.isDtyt">
+                                            SOLICITADA
+                                        </ng-container>
+                                        <ng-container *ngIf="globalService.isCcee">
+                                            PARA ENTREGAR
+                                        </ng-container>
+                                    </div>
+                                    <div *ngIf="tal.Estado == 'Pago'" class="talon-status">PAGADA</div>
+                                    <div *ngIf="tal.Estado == 'Pago premio'" class="talon-status">PAGO DE PREMIO</div>
+                                </div>
+                            </div>
+                        </mat-panel-description>
+                    </mat-expansion-panel-header>
+
+                    <ng-container *ngIf="globalService.multi">
+                        <div class="talon-item" [class.pagada]="tal.Estado == 'Pago'" [class.pendiente]="tal.Estado == 'Pendiente de Pago'" [class.pago-premio]="tal.Estado == 'Pago premio'" [class.solicitada]="tal.Estado == 'Solicitada'" [class.paratransferir]="tal.Estado == 'Para transferir'"
+                            [class.selected]="tal.selected" *ngFor="let tal of talones; let i = index;">
+                            <div class="talon-text">Sorteo {{ tal.SorteoNumero }}</div>
+                            <div class="talon-description" *ngIf="tal.Estado == 'Pago' && tal.Nombre">Comprador: {{tal.Nombre}}</div>
+                            <div *ngIf="tal.Estado == 'Pendiente de Pago'" class="talon-status">SIN PAGAR</div>
+                            <div *ngIf="tal.Estado == 'Para transferir'" class="talon-status">PARA TRANSFERIR</div>
+                            <div *ngIf="tal.Estado == 'Solicitada'" class="talon-status">SOLICITADA</div>
+                            <div *ngIf="tal.Estado == 'Pago'" class="talon-status">PAGADA</div>
+                            <div *ngIf="tal.Estado == 'Pago premio'" class="talon-status">PAGO DE PREMIO</div>
+                        </div>
+                    </ng-container>
+                    <ng-container *ngIf="globalService.single">
+                        <div class="warning-text" *ngIf="(talones[0].Precio % 5290 == 0 && talones[0].Tipo == 'Debito') || (talones[0].Precio % 4990 == 0 && talones[0].Tipo == 'Credito')">
+                            <ng-container *ngIf="(talones[0].Precio % 5290 == 0 && talones[0].Tipo == 'Debito')">
+                                Esta rifa fue comprada con una tarjeta de <strong>débito</strong> a precio de <strong>crédito</strong>.
+                            </ng-container>
+                            <ng-container *ngIf="(talones[0].Precio % 4990 == 0 && talones[0].Tipo == 'Credito')">
+                                Esta rifa fue comprada con una tarjeta de <strong>crédito</strong> a precio de <strong>débito</strong>.
+                            </ng-container>
+                        </div>
+                        <div class="comment-container">
+                            <div class="comment-container-title">
+                                Comentario:
+                            </div>
+                            <div class="comment-text">
+                                <textarea [name]="talones[0].Numero + 'textarea'" [(ngModel)]="talones[0].Comentario">{{ talones[0].Comentario }}</textarea>
+                            </div>
+                            <div class="general-btn blue-btn short-btn" (click)="guardarComentario(talones[0].Numero, talones[0].Comentario)">
+                                <div class="btn-text">GUARDAR</div>
+                            </div>
+                        </div>
+                    </ng-container>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+        <div class="fixed-buttons">
+            <div class="previous-screen general-btn blue-btn short-btn" routerLink="/dashboard">
+                <div class="btn-text">VOLVER</div>
+            </div>
+        </div>
+    </div>
+</div>

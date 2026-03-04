@@ -1,0 +1,112 @@
+<div class="general-container">
+    <div id="main-text" *ngIf="persona">
+        <p>
+            HOLA,<br>{{persona.name.toLocaleUpperCase()}} {{persona.lastName.toLocaleUpperCase()}}.
+        </p>
+    </div>
+    <div *ngIf="pasajeroId && globalService.getShowResumen()">
+        <app-resumen-viaje [pasajeroId]="pasajeroId"></app-resumen-viaje>
+    </div>
+    <div class="dashboard-btns" *ngIf="globalService.isDtyt">
+        <div class="dashboard-btns-row">
+            <div class="dashboard-btn dashboard-btn-left" (click)="navPagarRifas()">
+                <div class="dash-btn-img">
+                    <img src="assets/imgs/{{globalService.getConfigName()}}/card.svg" alt="">
+                </div>
+                <div class="dash-btn-text">
+                    COBRAR RIFA CON TARJETA
+                </div>
+            </div>
+            <div class="dashboard-btn dashboard-btn-right" (click)="navPagarContado()">
+                <div class="dash-btn-img">
+                    <img src="assets/imgs/{{globalService.getConfigName()}}/bill.svg" alt="">
+                </div>
+                <div class="dash-btn-text">
+                    REGISTRAR RIFA EN EFECTIVO
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+        <div class="dashboard-btns-row">
+            <div class="dashboard-btn dashboard-btn-left" (click)="navRegPagoPersonal()">
+                <div class="dash-btn-img">
+                    <img src="assets/imgs/{{globalService.getConfigName()}}/currency.svg" alt="">
+                </div>
+                <div class="dash-btn-text">
+                    REGISTRAR PAGO PERSONAL
+                </div>
+            </div>
+            <div class="dashboard-btn dashboard-btn-right" routerLink="/dashboard/depositos">
+                <div class="dash-btn-img">
+                    <img src="assets/imgs/{{globalService.getConfigName()}}/bills.svg" alt="">
+                </div>
+                <div class="dash-btn-text">
+                    TUS DEPÓSITOS <br>&nbsp;
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+        <div class="dashboard-btns-row">
+            <div class="dashboard-btn dashboard-btn-left" routerLink="/dashboard/rifas/list">
+                <div class="dash-btn-img">
+                    <img src="assets/imgs/{{globalService.getConfigName()}}/ticket.svg" alt="">
+                </div>
+                <div class="dash-btn-text">
+                    TUS RIFAS<br>&nbsp;
+                </div>
+            </div>
+            <div class="dashboard-btn dashboard-btn-right" routerLink="/dashboard/rifas/transfer">
+                <!-- <div class="dashboard-btn dashboard-btn-right" (click)="showAlert()"> -->
+                <div class="dash-btn-img">
+                    <img src="assets/imgs/{{globalService.getConfigName()}}/transf.svg" alt="">
+                </div>
+                <div class="dash-btn-text">
+                    TRANSFERENCIA DE RIFAS
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+    </div>
+    <div class="dashboard-btns" *ngIf="globalService.isCcee">
+        <div class="dashboard-btns-row">
+            <div class="dashboard-btn dashboard-btn-left" (click)="navPagarRifas()">
+                <div class="dash-btn-img">
+                    <img src="assets/imgs/{{globalService.getConfigName()}}/card.svg" alt="">
+                </div>
+                <div class="dash-btn-text">
+                    COBRAR RIFA CON TARJETA
+                </div>
+            </div>
+            <div class="dashboard-btn dashboard-btn-right" routerLink="/dashboard/depositos">
+                <div class="dash-btn-img">
+                    <img src="assets/imgs/{{globalService.getConfigName()}}/bills.svg" alt="">
+                </div>
+                <div class="dash-btn-text">
+                    TUS DEPÓSITOS <br>&nbsp;
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+        <div class="dashboard-btns-row">
+            <div class="dashboard-btn dashboard-btn-left" routerLink="/dashboard/rifas/list">
+                <div class="dash-btn-img">
+                    <img src="assets/imgs/{{globalService.getConfigName()}}/ticket.svg" alt="">
+                </div>
+                <div class="dash-btn-text">
+                    TUS RIFAS<br>&nbsp;
+                </div>
+            </div>
+            <div class="dashboard-btn dashboard-btn-right" routerLink="/dashboard/rifas/transfer">
+                <!-- <div class="dashboard-btn dashboard-btn-right" (click)="showAlert()"> -->
+                <div class="dash-btn-img">
+                    <img src="assets/imgs/{{globalService.getConfigName()}}/transf.svg" alt="">
+                </div>
+                <div class="dash-btn-text">
+                    TRANSFERENCIA DE RIFAS
+                </div>
+            </div>
+            <div class="clearfix"></div>
+        </div>
+    </div>
+</div>
+<app-footer></app-footer>

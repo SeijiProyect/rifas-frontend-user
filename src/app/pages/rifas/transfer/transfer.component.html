@@ -1,0 +1,444 @@
+<div class="spinner">
+    <mat-spinner ng-animate="'animate'" color="accent" *ngIf="loading"></mat-spinner>
+</div>
+<div class="general-container">
+    <div *ngIf="!loading">
+        <!-- <div class="buttons-container" *ngIf="showMenu">
+            <div class="solicitar-btn" [class.selected]="contentType == 'transfer'" (click)="getRifas()">Poner rifas en la bolsa</div>
+            <div class="solicitar-btn" [class.selected]="contentType == 'transfDirecta'" (click)="getTransfDirecta()">Transferencia Directa</div>
+            <div class="solicitar-btn" [class.selected]="contentType == 'solicitar'" (click)="getBolsa()">Solicitar rifas de la bolsa</div>
+            <div class="solicitar-btn" [class.selected]="contentType == 'mibolsa'" (click)="getBolsaByPasajero()">Mis rifas en la bolsa</div>
+            <div class="solicitar-btn" [class.selected]="contentType == 'aentregar'" (click)="getRifasParaEntregar()">Pendientes de entrega</div>
+            <div class="solicitar-btn" [class.selected]="contentType == 'arecibir'" (click)="getRifasARecibir()">Pendientes de recepción</div>
+        </div> -->
+        <div id="main-text" *ngIf="showMenu">
+            <p>
+                TRANSFERENCIA<br>DE RIFAS
+            </p>
+        </div>
+        <div class="dashboard-btns" *ngIf="showMenu && globalService.isDtyt">
+            <div class="dashboard-btns-row">
+                <div class="dashboard-btn dashboard-btn-left" (click)="getRifas()">
+                    <div class="dash-btn-img">
+                        <img src="assets/imgs/{{globalService.getConfigName()}}/IconoPoner.svg" alt="">
+                    </div>
+                    <div class="dash-btn-text">
+                        PONER RIFAS EN LA BOLSA
+                    </div>
+                </div>
+                <div class="dashboard-btn dashboard-btn-right" (click)="getTransfDirecta()">
+                    <div class="dash-btn-img">
+                        <img src="assets/imgs/{{globalService.getConfigName()}}/IconoDirecta.svg" alt="">
+                    </div>
+                    <div class="dash-btn-text">
+                        TRANSFERENCIA DIRECTA
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <div class="dashboard-btns-row">
+                <div class="dashboard-btn dashboard-btn-left" (click)="getBolsa()">
+                    <div class="dash-btn-img">
+                        <img src="assets/imgs/{{globalService.getConfigName()}}/IconoSacar.svg" alt="">
+                    </div>
+                    <div class="dash-btn-text">
+                        SOLICITAR RIFAS <span class="big-screen">DE LA BOLSA</span>
+                    </div>
+                </div>
+                <div class="dashboard-btn dashboard-btn-right" (click)="getBolsaByPasajero()">
+                    <div class="dash-btn-img">
+                        <img src="assets/imgs/{{globalService.getConfigName()}}/IconoMisRifas.svg" alt="">
+                    </div>
+                    <div class="dash-btn-text">
+                        MIS RIFAS EN LA BOLSA
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <div class="dashboard-btns-row">
+                <div class="dashboard-btn dashboard-btn-left" (click)="getRifasParaEntregar()">
+                    <div class="dash-btn-img">
+                        <img src="assets/imgs/{{globalService.getConfigName()}}/IconoEntrega.svg" alt="">
+                    </div>
+                    <div class="dash-btn-text">
+                        PENDIENTES DE ENTREGA
+                    </div>
+                </div>
+                <div class="dashboard-btn dashboard-btn-right" (click)="getRifasARecibir()">
+                    <div class="dash-btn-img">
+                        <img src="assets/imgs/{{globalService.getConfigName()}}/IconoRecepcion.svg" alt="">
+                    </div>
+                    <div class="dash-btn-text">
+                        PENDIENTES DE RECEPCIÓN
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+        <div class="dashboard-btns" *ngIf="showMenu && globalService.isCcee">
+            <div class="dashboard-btns-row">
+                <div class="dashboard-btn dashboard-btn-left" (click)="getRifasParaEntregar()">
+                    <div class="dash-btn-img">
+                        <img src="assets/imgs/{{globalService.getConfigName()}}/IconoEntrega.svg" alt="">
+                    </div>
+                    <div class="dash-btn-text">
+                        PENDIENTES DE ENTREGA
+                    </div>
+                </div>
+                <div class="dashboard-btn dashboard-btn-right" (click)="getRifasARecibir()">
+                    <div class="dash-btn-img">
+                        <img src="assets/imgs/{{globalService.getConfigName()}}/IconoRecepcion.svg" alt="">
+                    </div>
+                    <div class="dash-btn-text">
+                        PENDIENTES DE RECEPCIÓN
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <div class="dashboard-btns-row">
+                <div class="dashboard-btn dashboard-btn-left" (click)="getTransfDirecta()">
+                    <div class="dash-btn-img">
+                        <img src="assets/imgs/{{globalService.getConfigName()}}/IconoDirecta.svg" alt="">
+                    </div>
+                    <div class="dash-btn-text">
+                        TRANSFERENCIA DIRECTA
+                    </div>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+        </div>
+
+        <div class="spinner" *ngIf="contentLoader">
+            <mat-spinner ng-animate="'animate'" color="accent"></mat-spinner>
+        </div>
+        <div *ngIf="!showMenu">
+            <div class="back-btn" (click)="showMenu = true;"><span>&lt;</span> Volver</div>
+            <div *ngIf="!contentLoader">
+                <div id="main-text"
+                    *ngIf="(contentType == 'transfDirecta' && rifas.length > 0) || (contentType == 'transfer' && rifas.length > 0) || (contentType == 'solicitar' && rifasSolicitar.length > 0) || (contentType == 'mibolsa' && miBolsa.length > 0) || (contentType == 'aentregar' && paraEntregar.length > 0) || (contentType == 'arecibir' && aRecibir.length > 0)">
+                    <p>
+                        {{ contentText }}
+                    </p>
+                </div>
+                <div id="main-text"
+                    *ngIf="(contentType == 'transfer' && rifas.length == 0) || (contentType == 'transfDirecta' && rifas.length == 0)">
+                    <p>
+                        NO TIENES RIFAS PARA TRANSFERIR
+                    </p>
+                </div>
+                <div id="main-text" *ngIf="(contentType == 'solicitar' && rifasSolicitar.length == 0)">
+                    <p>
+                        NO HAY RIFAS EN LA BOLSA
+                    </p>
+                </div>
+                <div id="main-text" *ngIf="(contentType == 'mibolsa' && miBolsa.length == 0)">
+                    <p>
+                        NO TIENES RIFAS EN LA BOLSA
+                    </p>
+                </div>
+                <div id="main-text" *ngIf="(contentType == 'aentregar' && paraEntregar.length == 0)">
+                    <p>
+                        NO TIENES RIFAS PENDIENTES DE ENTREGA
+                    </p>
+                </div>
+                <div id="main-text" *ngIf="(contentType == 'arecibir' && aRecibir.length == 0)">
+                    <p>
+                        NO TIENES RIFAS SOLICITADAS
+                    </p>
+                </div>
+                <p [innerHTML]="contentDescription"
+                    *ngIf="(contentType == 'transfer' && rifas.length > 0) || (contentType == 'transfDirecta' && rifas.length > 0) || (contentType == 'solicitar' && rifasSolicitar.length > 0) || (contentType == 'mibolsa' && miBolsa.length > 0) || (contentType == 'aentregar' && paraEntregar.length > 0) || (contentType == 'arecibir' && aRecibir.length > 0)">
+                </p>
+                <div id="rifas-box" *ngIf="contentType == 'transfer'">
+                    <div class="rifas-items">
+                        <div class="rifa-container select-type" *ngFor="let talones of rifas"
+                            (click)='selectRifa(talones, "transfer")' [class.selected]="talones.selected">
+                            <div class="rifa-number">
+                                {{ talones[0].Numero }}
+                            </div>
+                            <div class="owner-name" *ngIf="globalService.multi">
+                                <span *ngIf="talones.length == 1">Sorteo: </span>
+                                <span *ngIf="talones.length > 1">Sorteos: </span>
+                                <span *ngFor="let tal of talones; let i = index"><span *ngIf="i>0">,
+                                    </span>{{tal.SorteoNumero}}</span>
+                                <!-- {{ talones[0].Nombres }} {{ talones[0].Apellidos }} -->
+                            </div>
+                            <!-- <div (click)="getModal( talones, 'transfer' )">TRANSFERIR</div> -->
+                        </div>
+                    </div>
+                </div>
+                <div id="rifas-box" *ngIf="contentType == 'transfDirecta'">
+                    <div class="input-transf-directa general-class-form">
+                        <label for="mailTransf">Ingresá el mail de la persona:</label>
+                        <input placeholder="Mail" name="mailTransf" [(ngModel)]="mailTransf">
+                    </div>
+                    <div class="rifas-items">
+                        <div class="rifa-container select-type" *ngFor="let talones of rifas"
+                            (click)='selectRifa(talones, "transfDirecta")' [class.selected]="talones.selected">
+                            <div class="rifa-number">
+                                {{ talones[0].Numero }}
+                                <div class="owner-name" *ngIf="globalService.multi">
+                                    <span *ngIf="talones.length == 1">Sorteo: </span>
+                                    <span *ngIf="talones.length > 1">Sorteos: </span>
+                                    <span *ngFor="let tal of talones; let i = index"><span *ngIf="i>0">,
+                                        </span>{{tal.SorteoNumero}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="rifas-box" *ngIf="contentType == 'solicitar' && solicitarStep == 1">
+                    <div class="rifas-items">
+                        <div class="rifa-container select-type" *ngFor="let talones of rifasSolicitar"
+                            (click)='selectRifa(talones, "solicitar")' [class.selected]="talones.selected">
+                            <div class="rifa-number">
+                                {{ talones.Numero }}
+                            </div>
+                            <div class="owner-name">
+                                {{ talones.Sorteos[0].pasajero_nombres }} {{ talones.Sorteos[0].pasajero_apellidos }}
+                                <ng-container *ngIf="globalService.multi">
+                                    <span *ngIf="talones.Sorteos.length == 1">Sorteo: </span>
+                                    <span *ngIf="talones.Sorteos.length > 1">Sorteos: </span>
+                                    <span *ngFor="let sorteo of talones.Sorteos; let i = index"><span *ngIf="i>0">,
+                                        </span>{{sorteo.sorteo_numero}}</span>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rifas-solicitadas" *ngIf="contentType == 'solicitar' && solicitarStep == 2">
+                    <div *ngFor="let item of rifasSelectedArray; let j = index" class="rifas-group">
+                        <!-- {{j}}
+                        {{rifasSelectedArray[j]|json}}
+                        {{rifasSelectedArray[j].rifas[0].Sorteos[0].pasajero_nombres}}-->
+                        <div class="rifa-info">
+                            <div class="rifa-name">
+                                Rifas de {{rifasSelectedArray[j].rifas[0].Sorteos[0].pasajero_nombres}}
+                                {{rifasSelectedArray[j].rifas[0].Sorteos[0].pasajero_apellidos}}
+                            </div>
+                            <div class="rifa-contact-info">
+                                <div class="contact-info">
+                                    <!-- {{rif|json}} -->
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rifas-numbers list-type">
+                            <div class="rifas-label">
+                                Números solicitados:
+                            </div>
+                            <div class="rifa-number"
+                                *ngFor="let rif of rifasSelectedArray[j].rifas; let i = index, let cantidad = count ">
+                                Nro. {{rif.Numero}}
+                                <span *ngIf="cantidad == 1">Sorteo: </span>
+                                <span *ngIf="cantidad > 1">Sorteos: </span>
+                                <span *ngFor="let sorteo of rif.Sorteos; let i = index">
+                                    <span *ngIf="i>0">,
+                                    </span>
+                                    {{sorteo.sorteo_numero}}
+                                </span>
+                                <!--<ng-container *ngIf="globalService.multi">
+                                    <span *ngIf="rif.length == 1">Sorteo: </span>
+                                    <span *ngIf="rif.length > 1">Sorteos: </span>
+                                    <span *ngFor="let tal of rif; let i = index"><span *ngIf="i>0">, </span>{{tal.SorteoNumero}}</span>
+                                </ng-container>-->
+
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="rifas-solicitadas" *ngIf="contentType == 'solicitar' && solicitarStep == 3">
+                    <div *ngFor="let item of rifasSelectedArray; let j = index" class="rifas-group">
+                        <div class="rifa-info">
+                            <div class="rifa-name">
+                                Rifas de {{rifasSelectedArray[j].rifas[0].Sorteos[0].pasajero_nombres}}
+                                {{rifasSelectedArray[j].rifas[0].Sorteos[0].pasajero_apellidos}}
+                                <!-- Rifas de {{item.rifas[0][0].Nombres}} {{item.rifas[0][0].Apellidos}}-->
+                            </div>
+                            <div class="rifa-contact-info" *ngFor="let contact of contactsInfo">
+                                <div class="talon-contact-info-email" *ngIf="contact.pasajeroId == item.owner">
+                                    <mat-icon>mail_outline</mat-icon> {{ contact.Email }}
+                                </div>
+                                <div class="talon-contact-info-phone" *ngIf="contact.pasajeroId == item.owner">
+                                    <mat-icon>phone_android</mat-icon> {{ contact.Celular }}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="rifas-numbers list-type">
+                            <div class="rifas-label">
+                                Números solicitados:
+                            </div>
+                            <div class="rifa-number"
+                                *ngFor="let rif of rifasSelectedArray[j].rifas; let i = index, let cantidad = count ">
+                                Nro. {{rif.Numero}}
+                                <span *ngIf="cantidad == 1">Sorteo: </span>
+                                <span *ngIf="cantidad > 1">Sorteos: </span>
+                                <span *ngFor="let sorteo of rif.Sorteos; let i = index">
+                                    <span *ngIf="i>0">, </span>
+                                    {{sorteo.sorteo_numero}}
+                                </span>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                    </div><br>
+                </div>
+                <div id="rifas-box" *ngIf="contentType == 'mibolsa'">
+                    <div class="rifas-items">
+                        <div class="rifa-container" *ngFor="let talones of miBolsa">
+                            <div class="rifa-number">
+                                Nro. {{ talones[0].Numero }}
+                                <div class="owner-name" *ngIf="globalService.multi">
+                                    <span *ngIf="talones.length == 1">Sorteo: </span>
+                                    <span *ngIf="talones.length > 1">Sorteos: </span>
+                                    <span *ngFor="let tal of talones; let i = index">
+                                        <span *ngIf="i>0">, </span>
+                                        {{tal.SorteoNumero}}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="right-btn green-btn" (click)="getModal( talones, 'quitar' )">QUITAR</div>
+                        </div>
+                    </div>
+                </div>
+                <div id="rifas-box" *ngIf="contentType == 'aentregar'">
+                    <div class="rifa-container big-container" *ngFor="let item of paraEntregar">
+                        <div class="rifa-info">
+                            <div class="rifa-name">
+                                Rifas a {{ item.dueno.duenoName }}
+                            </div>
+                            <div class="rifa-contact-info">
+                                <!-- <div class="contact-info"> -->
+                                <div class="talon-contact-info-email">
+                                    <mat-icon>mail_outline</mat-icon> {{ item.dueno.duenoEmail }}
+                                </div>
+                                <div class="talon-contact-info-phone">
+                                    <mat-icon>phone_android</mat-icon> {{ item.dueno.duenoPhone }}
+                                </div>
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                        <div class="rifas-numbers list-type">
+                            <div class="rifas-label">
+                                Números solicitados:
+                            </div>
+                            <div class="rifa-number" *ngFor="let rifa of item.rifas; let i = index">
+                                Nro. {{rifa[0].Numero}}
+                                <!-- <div class="owner-name"> -->
+                                <ng-container *ngIf="globalService.multi">
+                                    <span *ngIf="rifa.length == 1">Sorteo: </span>
+                                    <span *ngIf="rifa.length > 1">Sorteos: </span>
+                                    <span *ngFor="let tal of rifa; let i = index"><span *ngIf="i>0">,
+                                        </span>{{tal.SorteoNumero}}</span>
+                                </ng-container>
+                                <!-- </div> -->
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+
+                        <!-- <div class="right-btn green-btn big-btn" (click)="getModal( item, 'recibi' )">CONFIRMAR<br>RECEPCIÓN</div> -->
+                        <!-- <div class="talon-contact-info">
+                            <div class="talon-contact-info-name">
+                                Números de rifas: <span *ngFor="let rifa of item.rifas; let i = index"><span *ngIf="i > 0">, </span>{{ rifa[0].Numero }}</span>
+                            </div>
+
+                        </div> -->
+                        <!-- <div (click)="getModal( talones, 'quitar' )">QUITAR</div> -->
+                    </div>
+                </div>
+                <div id="rifas-box" *ngIf="contentType == 'arecibir'">
+                    <div class="rifa-container big-container" *ngFor="let item of aRecibir">
+                        <div class="rifa-info">
+                            <div class="rifa-name">
+                                Rifas de {{ item.dueno.duenoName }}
+                            </div>
+                            <div class="rifa-contact-info">
+                                <!-- <div class="contact-info"> -->
+                                <div class="talon-contact-info-email">
+                                    <mat-icon>mail_outline</mat-icon> {{ item.dueno.duenoEmail }}
+                                </div>
+                                <div class="talon-contact-info-phone">
+                                    <mat-icon>phone_android</mat-icon> {{ item.dueno.duenoPhone }}
+                                </div>
+                                <!-- </div> -->
+                            </div>
+                        </div>
+                        <div class="rifas-numbers list-type">
+                            <div class="rifas-label">
+                                Números solicitados:
+                            </div>
+                            <div class="rifa-number" *ngFor="let rifa of item.rifas; let i = index">
+                                Nro. {{rifa[0].Numero}}
+                                <ng-container *ngIf="globalService.multi">
+                                    <span *ngIf="rifa.length == 1">Sorteo: </span>
+                                    <span *ngIf="rifa.length > 1">Sorteos: </span>
+                                    <span *ngFor="let tal of rifa; let i = index"><span *ngIf="i>0">,
+                                        </span>{{tal.SorteoNumero}}</span>
+                                </ng-container>
+                            </div>
+                            <div class="clearfix"></div>
+                        </div>
+                        <div class="bottom-btn green-btn big-btn" (click)="getModal( item, 'recibi' )">CONFIRMAR
+                            RECEPCIÓN</div>
+                    </div>
+                </div>
+                <div class="fixed-buttons">
+                    <div class="previous-screen general-btn blue-btn"
+                        *ngIf="contentType == 'transfer' && rifas.length > 0"
+                        (click)="getModal( undefined, 'transfer' )">
+                        <div class="btn-text">PONER EN LA BOLSA</div>
+                    </div>
+                </div>
+                <div class="fixed-buttons">
+                    <div class="previous-screen general-btn blue-btn"
+                        *ngIf="contentType == 'transfDirecta' && rifas.length > 0"
+                        (click)="getModal( undefined, 'transfDirecta' )">
+                        <div class="btn-text">TRANSFERIR</div>
+                    </div>
+                </div>
+                <div class="fixed-buttons">
+                    <div class="previous-screen general-btn blue-btn"
+                        *ngIf="contentType == 'solicitar' && solicitarStep == 1 && rifasSolicitar.length > 0"
+                        (click)="nextStep()">
+                        <div class="btn-text">SIGUIENTE</div>
+                    </div>
+                </div>
+                <div class="fixed-buttons">
+                    <div class="previous-screen general-btn blue-btn"
+                        *ngIf="contentType == 'solicitar' && solicitarStep == 2"
+                        (click)="getModal( undefined, 'solicitar' )">
+                        <div class="btn-text">SOLICITAR</div>
+                    </div>
+                </div>
+                <!-- <div class="previous-screen general-btn blue-btn" routerLink="/dashboard" *ngIf="contentType != 'solicitar' && solicitarStep == 2">
+                    <div class="btn-text">VOLVER</div>
+                </div>
+                <div class="previous-screen general-btn blue-btn" (click)="getBolsa()" *ngIf="contentType == 'solicitar' && solicitarStep == 2">
+                    <div class="btn-text">VOLVER</div>
+                </div> -->
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="confirm-modal-container" *ngIf="showModal">
+    <div class="confirm-modal">
+        <div class="spinner">
+            <mat-spinner ng-animate="'animate'" color="accent" *ngIf="modalLoader"></mat-spinner>
+        </div>
+        <div *ngIf="!modalLoader">
+            <div class="modal-text">
+                {{ modalText }}
+            </div>
+            <div class="modal-actions">
+                <div class="modal-yes" (click)="modalAction()" *ngIf="!modalFinish">
+                    SI
+                </div>
+                <div class="modal-cancel" (click)="closeModal()">
+                    CERRAR
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,15 @@
+<app-header-public></app-header-public>
+<div>
+    <div class="sub-container">
+        <div class="error-page-message" *ngIf="errorType == 1">
+            <img src="/assets/imgs/error.svg" alt=""> HA OCURRIDO UN ERROR, PONTE EN CONTACTO CON <a href="mailto:{{ globalService.getMailAddress() }}">{{ globalService.getMailAddress() }}</a>
+        </div>
+        <div class="error-page-message large-message" *ngIf="errorType == 5">
+            <img src="/assets/imgs/error.svg" alt=""> COMPRA RECHAZADA, PONTE EN CONTACTO CON EL BANCO EMISOR DE LA TARJETA.<br>SI TIENES ALGUNA DUDA O EL PROBLEMA PERSISTE, ESCRIBINOS A <a href="mailto:{{ globalService.getMailAddress() }}">{{ globalService.getMailAddress() }}</a><br>GRACIAS
+            POR AYUDAR A LOS ESTUDIANTES A REALIZAR SU VIAJE
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</div>
+
+<app-footer [absoluteFooter]="true"></app-footer>

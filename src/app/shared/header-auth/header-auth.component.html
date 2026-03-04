@@ -1,0 +1,10 @@
+<ng-container *ngIf="globalService.getLogoUrl() != ''">
+    <div id="header" class="logged dtyt">
+        <img id="logo" [src]="globalService.getLogoUrl()" alt="">
+        <img id="rifa-img" [src]="globalService.getLogoRifasUrl()" routerLink="/dashboard">
+    </div>  
+</ng-container>
+
+<!--<div id="rifa-green-container" [class.ccee]="globalService.isCcee" [class.dtyt]="globalService.isDtyt">
+    <img [src]="globalService.getLogoRifasUrl()" alt="">
+</div>-->

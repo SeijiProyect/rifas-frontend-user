@@ -1,0 +1,29 @@
+<div id="header" class="logged" [class.ccee]="globalService.isCcee" [class.dtyt]="globalService.isDtyt">
+    <ng-container *ngIf="globalService.getLogoUrl() != ''">
+        <img id="logo" [src]="globalService.getLogoUrl()">
+    </ng-container>
+    <img id="rifa-img" [src]="globalService.getLogoRifasUrl()" routerLink="/dashboard">
+
+    <button mat-button [matMenuTriggerFor]="beforeMenu" class="logout-btn"><mat-icon>menu</mat-icon></button>
+    <mat-menu #beforeMenu="matMenu" xPosition="before" id="main-menu">
+        <button mat-menu-item routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" routerLink="/dashboard"><mat-icon>home</mat-icon> Inicio</button>
+        <button *ngIf="globalService.isDtyt" mat-menu-item routerLinkActive="active-link" routerLink="/dashboard/contado"><mat-icon>confirmation_number</mat-icon> Registrar rifa al contado</button>
+        <button mat-menu-item routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" routerLink="/dashboard/rifas"><mat-icon>credit_card</mat-icon> Pagar rifa con tarjeta</button>
+        <button *ngIf="globalService.isDtyt" mat-menu-item routerLinkActive="active-link" routerLink="/dashboard/pago-personal"><mat-icon>local_atm</mat-icon> Registrar Pago Personal</button>
+        <button mat-menu-item routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" routerLink="/dashboard/rifas/list"><mat-icon>confirmation_number</mat-icon> Rifas</button>
+        <button mat-menu-item routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" routerLink="/dashboard/depositos"><mat-icon>payments</mat-icon> Depósitos</button>
+        <button mat-menu-item routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}" routerLink="/dashboard/rifas/transfer">
+            <mat-icon>transfer_within_a_station</mat-icon> 
+            <ng-container *ngIf="globalService.isDtyt">
+                Bolsa
+            </ng-container>
+            <ng-container *ngIf="globalService.isCcee">
+                Transferencia
+            </ng-container>
+        </button>
+        <a mat-menu-item [href]="globalService.getManualUrl()" target="_blank">
+            <mat-icon>menu_book</mat-icon> Manual de uso</a>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="logout()"><mat-icon>exit_to_app</mat-icon> Logout</button>
+    </mat-menu>
+</div>

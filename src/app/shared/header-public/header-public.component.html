@@ -1,0 +1,6 @@
+<div id="header" class="logged" [class.ccee]="globalService.isCcee" [class.dtyt]="globalService.isDtyt">
+    <ng-container *ngIf="globalService.getLogoUrl() != ''">
+        <img id="logo" [src]="globalService.getLogoUrl()">
+    </ng-container>
+    <img id="rifa-img" [src]="globalService.getLogoRifasUrl()">
+</div>
